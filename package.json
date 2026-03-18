@@ -1,0 +1,37 @@
+{
+  "name": "auto-backup-gog",
+  "version": "1.0.0",
+  "description": "Automatically backs up project files and memory to cloud drive using Gog CLI",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["openclaw", "backup", "gog", "cloud"],
+  "author": "Prantik",
+  "license": "MIT",
+  "openclaw": {
+    "skill": {
+      "name": "auto-backup-gog",
+      "description": "Automatically collects and uploads project files to cloud drive via Gog",
+      "commands": [
+        {
+          "name": "run",
+          "description": "Execute the backup process manually",
+          "usage": "openclaw run auto-backup-gog"
+        }
+      ],
+      "automation": {
+        "cron": "0 22 * * *",
+        "description": "Daily backup at 10:00 PM"
+      },
+      "requirements": [
+        "Gog CLI installed and authenticated",
+        "Sufficient disk space for archives"
+      ],
+      "outputs": {
+        "log": "logs/backup.log",
+        "archives": "backups/*.zip"
+      }
+    }
+  }
+}
